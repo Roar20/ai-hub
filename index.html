@@ -1,0 +1,21 @@
+import { Component, Input, Output, EventEmitter, OnInit, HostListener } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AiService } from '../../models/service.model';
+
+@Component({
+  selector: 'app-service-modal',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './service-modal.component.html',
+  styleUrl: './service-modal.component.scss',
+})
+export class ServiceModalComponent {
+  @Input() service!: AiService;
+  @Output() close = new EventEmitter<void>();
+
+  activeTab = 'Overview';
+  tabs = ['Overview', 'Developer Guide', 'Try Out – API Specs', 'Calculate Cost'];
+
+  @HostListener('document:keydown.escape')
+  onEsc() { this.close.emit(); }
+}

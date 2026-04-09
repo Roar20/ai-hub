@@ -1,0 +1,68 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AiService } from '../../models/service.model';
+import { ServicesDataService } from '../../services/services-data.service';
+import { ServiceCardComponent } from '../service-card/service-card.component';
+import { ServiceModalComponent } from '../service-modal/service-modal.component';
+
+@Component({
+  selector: 'app-catalog',
+  standalone: true,
+  imports: [CommonModule, FormsModule, ServiceCardComponent, ServiceModalComponent],
+  templateUrl: './catalog.component.html',
+  styleUrl: './catalog.component.scss',
+})
+export class CatalogComponent implements OnInit {
+  allServices: AiService[] = [];
+  filteredServices: AiService[] = [];
+  selectedService: AiService | null = null;
+  searchQuery = '';
+
+  categories = ['All', 'Generation', 'Understanding', 'Transformation', 'Analytics', 'Agents', 'Research'];
+  activeCategory = 'All';
+
+  constructor(private dataService: ServicesDataService) {}
+
+  ngOnInit() {
+    this.allServices = this.dataService.getAll();
+    this.filteredServices = this.allServices;
+  }
+
+  onSearch() {
+    this.applyFilters();
+  }
+
+  setCategory(cat: string) {
+    this.activeCategory = cat;
+    this.applyFilters();
+  }
+
+  applyFilters() {
+    let results = this.searchQuery.trim()
+      ? this.dataService.search(this.searchQuery)
+      : this.allServices;
+
+    if (this.activeCategory !== 'All') {
+      results = results.filter(
+        (s) => s.category.toLowerCase() === this.activeCategory.toLowerCase()
+      );
+    }
+    this.filteredServices = results;
+  }
+
+  clearSearch() {
+    this.searchQuery = '';
+    this.applyFilters();
+  }
+
+  openModal(service: AiService) {
+    this.selectedService = service;
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeModal() {
+    this.selectedService = null;
+    document.body.style.overflow = '';
+  }
+}

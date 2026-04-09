@@ -1,0 +1,19 @@
+export interface ServiceFeature {
+  name: string;
+  desc: string;
+}
+
+export interface AiService {
+  id: string;
+  acronym: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: string;
+  capabilities: string[];
+  tags: string[];
+  features: ServiceFeature[];
+  useCases: string[];
+  color: string;
+  icon: string;
+}

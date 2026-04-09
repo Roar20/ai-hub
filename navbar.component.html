@@ -1,0 +1,65 @@
+<section class="catalog">
+
+  <!-- Toolbar -->
+  <div class="catalog-toolbar">
+    <div class="catalog-titles">
+      <h2 class="catalog-title">Explore AI Services</h2>
+      <p class="catalog-sub">{{ filteredServices.length }} service{{ filteredServices.length !== 1 ? 's' : '' }} available</p>
+    </div>
+
+    <div class="catalog-controls">
+      <!-- Search -->
+      <div class="search-box" [class.search-box--active]="searchQuery">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          class="search-input"
+          type="text"
+          placeholder="Search services, capabilities, tags..."
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearch()"
+        />
+        <button *ngIf="searchQuery" class="search-clear" (click)="clearSearch()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category pills -->
+  <div class="category-pills">
+    <button
+      class="pill"
+      [class.pill--active]="cat === activeCategory"
+      *ngFor="let cat of categories"
+      (click)="setCategory(cat)"
+    >{{ cat }}</button>
+  </div>
+
+  <!-- Grid -->
+  <div class="services-grid" *ngIf="filteredServices.length > 0">
+    <app-service-card
+      *ngFor="let service of filteredServices; let i = index"
+      [service]="service"
+      [index]="i"
+      (explore)="openModal($event)"
+    ></app-service-card>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="filteredServices.length === 0">
+    <span class="empty-icon">🔍</span>
+    <h3>No services found</h3>
+    <p>Try a different search term or category.</p>
+    <button class="empty-reset" (click)="clearSearch(); setCategory('All')">Reset filters</button>
+  </div>
+
+</section>
+
+<!-- Modal -->
+<app-service-modal
+  *ngIf="selectedService"
+  [service]="selectedService"
+  (close)="closeModal()"
+></app-service-modal>

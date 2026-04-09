@@ -1,0 +1,18 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-hero',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './hero.component.html',
+  styleUrl: './hero.component.scss',
+})
+export class HeroComponent {
+  stats = [
+    { value: '9', label: 'AI Services' },
+    { value: '6+', label: 'Model Providers' },
+    { value: '3', label: 'Core Capabilities' },
+    { value: '∞', label: 'Scalability' },
+  ];
+}

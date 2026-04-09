@@ -1,0 +1,36 @@
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb--1"></div>
+    <div class="hero-orb hero-orb--2"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-breadcrumb">
+      <span>Home</span>
+      <span class="sep">›</span>
+      <span>Platforms</span>
+      <span class="sep">›</span>
+      <span class="active">AI Catalog</span>
+    </div>
+
+    <div class="hero-label">Enterprise GenAI Platform</div>
+
+    <h1 class="hero-headline">
+      Your AI Services<br>
+      <span class="hero-headline--accent">Catalog</span>
+    </h1>
+
+    <p class="hero-sub">
+      Accelerate AI innovation with enterprise-grade tools, resources,
+      and support. Explore our growing library of AI microservices built for scale.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat" *ngFor="let s of stats">
+        <span class="hero-stat-value">{{ s.value }}</span>
+        <span class="hero-stat-label">{{ s.label }}</span>
+      </div>
+    </div>
+  </div>
+</section>
